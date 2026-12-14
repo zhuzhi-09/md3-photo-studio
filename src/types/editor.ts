@@ -2,6 +2,7 @@ export type WorkspaceTab = 'crop' | 'adjust' | 'annotate' | 'frame' | 'slicer' |
 
 export type ThemeMode = 'light' | 'dark';
 export type ThemeSeed = 'violet' | 'teal' | 'terracotta' | 'blue' | 'rose';
+export type UiStyle = 'glass' | 'md3';
 
 export type CropShape = 'rect' | 'rounded' | 'circle';
 export type GridOverlayType = 'thirds' | 'golden' | 'diagonal' | 'none';

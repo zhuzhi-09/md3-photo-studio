@@ -18,6 +18,7 @@ import {
   ThemeMode,
   ThemeSeed,
   TransformState,
+  UiStyle,
   WatermarkState,
   WorkspaceTab,
 } from './types/editor';
@@ -60,13 +61,18 @@ export function App() {
   const [themeSeed, setThemeSeed] = useState<ThemeSeed>(
     () => (localStorage.getItem('lumina-theme-seed') as ThemeSeed) || 'violet'
   );
+  const [uiStyle, setUiStyle] = useState<UiStyle>(
+    () => (localStorage.getItem('lumina-ui-style') as UiStyle) || 'glass'
+  );
 
   useEffect(() => {
     document.documentElement.setAttribute('data-mode', themeMode);
     document.documentElement.setAttribute('data-seed', themeSeed);
+    document.documentElement.setAttribute('data-style', uiStyle);
     localStorage.setItem('lumina-theme-mode', themeMode);
     localStorage.setItem('lumina-theme-seed', themeSeed);
-  }, [themeMode, themeSeed]);
+    localStorage.setItem('lumina-ui-style', uiStyle);
+  }, [themeMode, themeSeed, uiStyle]);
 
   // Workspace navigation & mobile sheet state
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('crop');
@@ -600,12 +606,14 @@ export function App() {
         isComparing={isComparingHold}
         themeMode={themeMode}
         themeSeed={themeSeed}
+        uiStyle={uiStyle}
         onUndo={handleUndo}
         onRedo={handleRedo}
         onCompareStart={() => setIsComparingHold(true)}
         onCompareEnd={() => setIsComparingHold(false)}
         onToggleThemeMode={() => setThemeMode((m) => (m === 'dark' ? 'light' : 'dark'))}
         onSelectSeed={setThemeSeed}
+        onSelectStyle={setUiStyle}
         onImportClick={() => {
           if (activeTab === 'collage') multiInputRef.current?.click();
           else if (activeTab === 'slicer') slicerInputRef.current?.click();

@@ -12,7 +12,8 @@ import {
   Undo2,
   Wand2,
 } from 'lucide-react';
-import { ThemeMode, ThemeSeed, WorkspaceTab } from '../types/editor';
+import { ThemeMode, ThemeSeed, UiStyle, WorkspaceTab } from '../types/editor';
+import { Md3SegmentedButtons } from './Md3Controls';
 
 interface TopAppBarProps {
   activeTab: WorkspaceTab;
@@ -22,12 +23,14 @@ interface TopAppBarProps {
   isComparing: boolean;
   themeMode: ThemeMode;
   themeSeed: ThemeSeed;
+  uiStyle: UiStyle;
   onUndo: () => void;
   onRedo: () => void;
   onCompareStart: () => void;
   onCompareEnd: () => void;
   onToggleThemeMode: () => void;
   onSelectSeed: (seed: ThemeSeed) => void;
+  onSelectStyle: (style: UiStyle) => void;
   onImportClick: () => void;
   onLoadSamples: () => void;
   onOpenExport: () => void;
@@ -49,12 +52,14 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
   isComparing,
   themeMode,
   themeSeed,
+  uiStyle,
   onUndo,
   onRedo,
   onCompareStart,
   onCompareEnd,
   onToggleThemeMode,
   onSelectSeed,
+  onSelectStyle,
   onImportClick,
   onLoadSamples,
   onOpenExport,
@@ -69,7 +74,9 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
         </div>
         <div style={{ minWidth: 0 }}>
           <div className="brand-title">流光工坊</div>
-          <span className="brand-sub">Material Design 3 · 全能修图与拼图</span>
+          <span className="brand-sub">
+            {uiStyle === 'glass' ? 'Liquid Glass · 全能修图与拼图' : 'Material Design 3 · 全能修图与拼图'}
+          </span>
         </div>
       </div>
 
@@ -155,7 +162,16 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
               onClick={() => setPaletteOpen(false)}
             />
             <div className="theme-popover">
-              <div style={{ fontSize: 13, fontWeight: 700 }}>MD3 动态主题色</div>
+              <div style={{ fontSize: 13, fontWeight: 700 }}>界面视觉风格</div>
+              <Md3SegmentedButtons<UiStyle>
+                value={uiStyle}
+                onChange={onSelectStyle}
+                options={[
+                  { value: 'glass', label: '液态玻璃' },
+                  { value: 'md3', label: 'Material 3' },
+                ]}
+              />
+              <div style={{ fontSize: 13, fontWeight: 700, marginTop: 2 }}>动态主题色</div>
               <div className="seed-dots">
                 {SEEDS.map((s) => (
                   <button
@@ -173,8 +189,10 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
                   </button>
                 ))}
               </div>
-              <div style={{ fontSize: 11, color: 'var(--md-sys-color-on-surface-variant)' }}>
-                所有按钮、滑块、容器与导航指示器实时跟随 Material You 色阶变化。
+              <div style={{ fontSize: 11, color: 'var(--md-sys-color-on-surface-variant)', lineHeight: 1.45 }}>
+                {uiStyle === 'glass'
+                  ? '液态玻璃实时叠加背景光晕与镜面高光，支持深浅模式与 5 套色阶。'
+                  : '所有按钮、滑块、容器与导航指示器实时跟随 Material You 色阶变化。'}
               </div>
             </div>
           </>
