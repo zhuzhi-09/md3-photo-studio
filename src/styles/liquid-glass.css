@@ -9,24 +9,24 @@ html[data-style="glass"] {
   --lg-radius-card: 18px;
 }
 
-/* Dark Glass Base */
+/* Dark Glass Base (Pure Black OLED) */
 html[data-style="glass"][data-mode="dark"] {
-  --lg-bg-base: #090b12;
-  --lg-glass-bar: rgba(20, 23, 34, 0.56);
-  --lg-glass-panel: rgba(22, 25, 38, 0.54);
-  --lg-glass-card: rgba(255, 255, 255, 0.065);
-  --lg-glass-card-hover: rgba(255, 255, 255, 0.105);
+  --lg-bg-base: #000000;
+  --lg-glass-bar: rgba(18, 18, 20, 0.66);
+  --lg-glass-panel: rgba(16, 16, 18, 0.64);
+  --lg-glass-card: rgba(255, 255, 255, 0.06);
+  --lg-glass-card-hover: rgba(255, 255, 255, 0.11);
   --lg-glass-pill: rgba(255, 255, 255, 0.08);
-  --lg-glass-popover: rgba(24, 27, 42, 0.78);
-  --lg-border: rgba(255, 255, 255, 0.16);
-  --lg-border-soft: rgba(255, 255, 255, 0.10);
+  --lg-glass-popover: rgba(20, 20, 22, 0.86);
+  --lg-border: rgba(255, 255, 255, 0.15);
+  --lg-border-soft: rgba(255, 255, 255, 0.09);
   --lg-border-strong: rgba(255, 255, 255, 0.28);
-  --lg-specular-top: rgba(255, 255, 255, 0.26);
-  --lg-specular-edge: rgba(255, 255, 255, 0.08);
-  --lg-shadow: 0 18px 48px rgba(0, 0, 0, 0.48), 0 2px 10px rgba(0, 0, 0, 0.26);
-  --lg-shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.34);
-  --lg-checker-a: rgba(255, 255, 255, 0.032);
-  --lg-checker-b: rgba(12, 14, 22, 0.28);
+  --lg-specular-top: rgba(255, 255, 255, 0.24);
+  --lg-specular-edge: rgba(255, 255, 255, 0.07);
+  --lg-shadow: 0 18px 48px rgba(0, 0, 0, 0.72), 0 2px 10px rgba(0, 0, 0, 0.45);
+  --lg-shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --lg-checker-a: rgba(255, 255, 255, 0.025);
+  --lg-checker-b: #000000;
 }
 
 /* Light Glass Base */
@@ -47,33 +47,6 @@ html[data-style="glass"][data-mode="light"] {
   --lg-shadow-sm: 0 8px 20px rgba(15, 23, 42, 0.08);
   --lg-checker-a: rgba(15, 23, 42, 0.038);
   --lg-checker-b: rgba(255, 255, 255, 0.18);
-}
-
-/* Seed-Aware Ambient Glow Orbs (Dark) */
-html[data-style="glass"][data-mode="dark"][data-seed="violet"] {
-  --lg-orb-a: rgba(168, 128, 255, 0.34);
-  --lg-orb-b: rgba(74, 152, 255, 0.24);
-  --lg-orb-c: rgba(235, 118, 200, 0.20);
-}
-html[data-style="glass"][data-mode="dark"][data-seed="teal"] {
-  --lg-orb-a: rgba(45, 212, 191, 0.30);
-  --lg-orb-b: rgba(56, 189, 248, 0.24);
-  --lg-orb-c: rgba(99, 102, 241, 0.18);
-}
-html[data-style="glass"][data-mode="dark"][data-seed="terracotta"] {
-  --lg-orb-a: rgba(255, 138, 92, 0.30);
-  --lg-orb-b: rgba(244, 114, 182, 0.20);
-  --lg-orb-c: rgba(251, 191, 36, 0.16);
-}
-html[data-style="glass"][data-mode="dark"][data-seed="blue"] {
-  --lg-orb-a: rgba(96, 165, 250, 0.34);
-  --lg-orb-b: rgba(56, 224, 210, 0.22);
-  --lg-orb-c: rgba(139, 92, 246, 0.22);
-}
-html[data-style="glass"][data-mode="dark"][data-seed="rose"] {
-  --lg-orb-a: rgba(251, 113, 165, 0.32);
-  --lg-orb-b: rgba(167, 139, 250, 0.24);
-  --lg-orb-c: rgba(251, 146, 60, 0.16);
 }
 
 /* Seed-Aware Ambient Glow Orbs (Light) */
@@ -110,7 +83,13 @@ html[data-style="glass"] #root {
   background-color: var(--lg-bg-base);
 }
 
-html[data-style="glass"] .app-shell {
+html[data-style="glass"][data-mode="dark"] .app-shell {
+  position: relative;
+  background-color: #000000;
+  background-image: none;
+}
+
+html[data-style="glass"][data-mode="light"] .app-shell {
   position: relative;
   background-color: var(--lg-bg-base);
   background-image:
@@ -192,7 +171,12 @@ html[data-style="glass"] .brand-badge {
 }
 
 /* ================= CANVAS STAGE & FLOATING PILLS ================= */
-html[data-style="glass"] .canvas-stage {
+html[data-style="glass"][data-mode="dark"] .canvas-stage {
+  background-color: #000000;
+  background-image: none;
+}
+
+html[data-style="glass"][data-mode="light"] .canvas-stage {
   background-color: var(--lg-checker-b);
   background-image:
     linear-gradient(45deg, var(--lg-checker-a) 25%, transparent 25%),

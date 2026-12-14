@@ -191,7 +191,7 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
               </div>
               <div style={{ fontSize: 11, color: 'var(--md-sys-color-on-surface-variant)', lineHeight: 1.45 }}>
                 {uiStyle === 'glass'
-                  ? '液态玻璃实时叠加背景光晕与镜面高光，支持深浅模式与 5 套色阶。'
+                  ? '纯黑磨砂液态玻璃与镜面高光，支持深浅模式与 5 套色阶。'
                   : '所有按钮、滑块、容器与导航指示器实时跟随 Material You 色阶变化。'}
               </div>
             </div>
